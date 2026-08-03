@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import type { SelectedWorkEntry } from "@/content/site-content";
+import { bindWorkStripDrag, bindWorkStripKeyboard, bindWorkStripWheel } from "@/lib/work-strip-scroll";
 
 // Card is min(27rem, 78vw); the two cross over at 554px.
 const CARD_SIZES = "(max-width: 554px) 78vw, 432px";
@@ -175,34 +176,28 @@ function WorkCard({ item }: { item: SelectedWorkEntry }) {
 export function WorkGallery({ items }: { items: SelectedWorkEntry[] }) {
   const stripRef = useRef<HTMLUListElement>(null);
 
-  // Map vertical wheel/trackpad input to horizontal scroll with higher sensitivity.
   useEffect(() => {
     const strip = stripRef.current;
     if (!strip) return;
 
-    const onWheel = (event: WheelEvent) => {
-      const { deltaX, deltaY } = event;
-      const horizontalIntent = Math.abs(deltaX) > Math.abs(deltaY);
-      const delta = horizontalIntent ? deltaX : deltaY;
+    const unbindWheel = bindWorkStripWheel(strip);
+    const unbindDrag = bindWorkStripDrag(strip);
+    const unbindKeyboard = bindWorkStripKeyboard(strip);
 
-      if (delta === 0) return;
-
-      const maxScroll = strip.scrollWidth - strip.clientWidth;
-      const canScrollLeft = strip.scrollLeft > 0;
-      const canScrollRight = strip.scrollLeft < maxScroll - 1;
-
-      if ((delta > 0 && !canScrollRight) || (delta < 0 && !canScrollLeft)) return;
-
-      event.preventDefault();
-      strip.scrollLeft += delta * (horizontalIntent ? 1.35 : 2);
+    return () => {
+      unbindWheel();
+      unbindDrag();
+      unbindKeyboard();
     };
-
-    strip.addEventListener("wheel", onWheel, { passive: false });
-    return () => strip.removeEventListener("wheel", onWheel);
   }, []);
 
   return (
-    <ul ref={stripRef} className="work-strip">
+    <ul
+      ref={stripRef}
+      className="work-strip"
+      tabIndex={0}
+      aria-label="Selected work projects"
+    >
       {items.map((item) => (
         <WorkCard key={item.title} item={item} />
       ))}

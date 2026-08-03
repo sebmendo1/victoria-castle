@@ -78,7 +78,9 @@ Full-bleed horizontal snap strip at all breakpoints. This is the one section tha
 | Snap | `scroll-snap-type: x proximity`, `scroll-snap-align: start` |
 | Leading inset | `calc((100% - min(30rem, 100%)) / 2 + gutter)` — aligns card 1 with the column text edge |
 | Trailing spacer | `::after` flex item `calc(100% - card width - leading inset + gutter)` so the last card scrolls fully into view |
-| Wheel scroll | Vertical wheel over the strip maps to horizontal scroll at 2× sensitivity; horizontal trackpad at 1.35× |
+| Wheel scroll | Trackpad horizontal swipe scrolls the strip; vertical wheel scrolls the strip when it can absorb the gesture and chains to the page at horizontal edges; shift + wheel for mouse fallback |
+| Drag scroll | Click-drag on the strip (6px threshold, pointer capture) so card clicks still register |
+| Keyboard | Left / right arrows when the strip is focused |
 | Scrollbar | Hidden (`scrollbar-width: none`) — the peeking next card signals scrollability |
 
 ### Why the strip sits outside `.column`

@@ -91,13 +91,18 @@ const NAV_ITEMS = [
 
 const SECTION_IDS = ["top", "work", "experience", "contact"] as const;
 
+function getScrollOffset() {
+  const main = document.querySelector("main.page-top");
+  if (!main) return 120;
+  return parseFloat(getComputedStyle(main).paddingTop) || 120;
+}
+
 export function Header() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const offset = 120;
-
     function updateActive() {
+      const offset = getScrollOffset();
       let index = 0;
 
       for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
@@ -115,11 +120,15 @@ export function Header() {
 
     updateActive();
     window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("hashchange", updateActive);
+    window.addEventListener("resize", updateActive, { passive: true });
 
-    const delayed = window.setTimeout(updateActive, 300);
+    const delayed = window.setTimeout(updateActive, 350);
 
     return () => {
       window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("hashchange", updateActive);
+      window.removeEventListener("resize", updateActive);
       window.clearTimeout(delayed);
     };
   }, []);
@@ -142,7 +151,12 @@ export function Header() {
               href={item.href}
               aria-label={item.label}
               aria-current={activeIndex === index ? "true" : undefined}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => {
+                setActiveIndex(index);
+                window.setTimeout(() => {
+                  window.dispatchEvent(new Event("scroll"));
+                }, 350);
+              }}
               className={`relative z-[2] flex h-11 w-11 items-center justify-center rounded-full transition-colors ${
                 activeIndex === index
                   ? "text-fg-primary"

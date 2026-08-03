@@ -44,6 +44,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-clearance);
   overflow-x: clip;
   font-family: var(--font-seb-sans), sans-serif;
   font-synthesis: none;
@@ -185,11 +186,14 @@ html.theme-transition *::after {
 
   display: flex;
   gap: 1rem;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: visible;
   overscroll-behavior-x: contain;
   /* Proximity snap: cards settle near edges without blocking end-to-end scroll. */
   scroll-snap-type: x proximity;
-  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
   list-style: none;
   padding-left: var(--strip-inset);
   scroll-padding-left: var(--strip-inset);
@@ -205,7 +209,10 @@ html.theme-transition *::after {
    mandatory/proximity snap stops short and the final card gets clipped. */
 .work-strip::after {
   content: "";
-  flex: 0 0 calc(100% - var(--work-card-width) - var(--strip-inset) + var(--strip-gutter));
+  flex: 0 0 max(
+    var(--strip-gutter),
+    calc(100% - var(--work-card-width) - var(--strip-inset) + var(--strip-gutter))
+  );
   scroll-snap-align: none;
   pointer-events: none;
 }
@@ -213,10 +220,31 @@ html.theme-transition *::after {
 #work,
 #work .reveal {
   overflow: visible;
+  width: 100%;
+  max-width: 100%;
 }
 
 .work-strip::-webkit-scrollbar {
   display: none;
+}
+
+.work-strip.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.work-strip:not(.is-dragging) {
+  cursor: grab;
+}
+
+.work-strip:focus-visible {
+  outline: none;
+}
+
+.work-strip:focus-visible .work-card:first-child .work-card-button {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .work-card {
@@ -232,6 +260,7 @@ html.theme-transition *::after {
   width: 100%;
   text-align: left;
   border-radius: 0.625rem;
+  cursor: pointer;
 }
 
 .work-visual {
