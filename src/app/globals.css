@@ -191,8 +191,6 @@ html.theme-transition *::after {
   overflow-x: auto;
   overflow-y: visible;
   overscroll-behavior-x: contain;
-  /* Proximity snap: cards settle near edges without blocking end-to-end scroll. */
-  scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
   list-style: none;
   padding-left: var(--strip-inset);
@@ -205,15 +203,13 @@ html.theme-transition *::after {
   scrollbar-width: none;
 }
 
-/* Trailing flex spacer so the last card can scroll fully into view. Without this,
-   mandatory/proximity snap stops short and the final card gets clipped. */
+/* Trailing flex spacer so the last card can scroll fully into view. */
 .work-strip::after {
   content: "";
   flex: 0 0 max(
     var(--strip-gutter),
     calc(100% - var(--work-card-width) - var(--strip-inset) + var(--strip-gutter))
   );
-  scroll-snap-align: none;
   pointer-events: none;
 }
 
@@ -230,7 +226,6 @@ html.theme-transition *::after {
 
 .work-strip.is-dragging {
   cursor: grabbing;
-  scroll-snap-type: none;
   user-select: none;
 }
 
@@ -249,8 +244,6 @@ html.theme-transition *::after {
 
 .work-card {
   flex: 0 0 var(--work-card-width);
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
   /* Keeps the hover lift inside the card's layout box. */
   padding-top: 0.125rem;
 }

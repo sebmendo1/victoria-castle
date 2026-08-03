@@ -75,7 +75,7 @@ Full-bleed horizontal snap strip at all breakpoints. This is the one section tha
 |----------|-------|
 | Card width | `min(27rem, 78vw)` — 432px from 554px up, 78vw below |
 | Gap | `1rem` |
-| Snap | `scroll-snap-type: x proximity`, `scroll-snap-align: start` |
+| Scroll | Continuous horizontal — no scroll-snap |
 | Leading inset | `calc((100% - min(30rem, 100%)) / 2 + gutter)` — aligns card 1 with the column text edge |
 | Trailing spacer | `::after` flex item `calc(100% - card width - leading inset + gutter)` so the last card scrolls fully into view |
 | Wheel scroll | Trackpad horizontal swipe scrolls the strip; vertical wheel scrolls the strip when it can absorb the gesture and chains to the page at horizontal edges; shift + wheel for mouse fallback |
