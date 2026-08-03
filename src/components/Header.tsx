@@ -127,7 +127,7 @@ export function Header() {
   return (
     <nav
       aria-label="Sections"
-      className="fixed left-1/2 z-50 -translate-x-1/2 top-[max(1rem,env(safe-area-inset-top))]"
+      className="fixed left-1/2 z-50 -translate-x-1/2 top-[var(--nav-top)]"
     >
       <div className="nav-enter flex items-center rounded-full border border-hairline bg-nav-pill-bg p-1 backdrop-blur-md">
         <div className="relative flex">

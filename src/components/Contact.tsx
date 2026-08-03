@@ -16,8 +16,6 @@ export function Contact() {
           contact
         </h2>
 
-        <p className="mt-4 text-fg-muted">{footer.availability}</p>
-
         <address className="mt-6 flex flex-col gap-2 not-italic">
           <a
             href={`mailto:${personal.email}`}

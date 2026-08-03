@@ -61,9 +61,6 @@ export function buildPlainTextResume(): string {
     ]),
     "TOOLKIT",
     c.toolkit.join(", "),
-    "",
-    "AVAILABILITY",
-    c.footer.availability,
   ];
   return lines.join("\n").trim();
 }

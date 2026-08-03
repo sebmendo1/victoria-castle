@@ -6,7 +6,7 @@ import type { SelectedWorkEntry } from "@/content/site-content";
 
 // Card is min(27rem, 78vw); the two cross over at 554px.
 const CARD_SIZES = "(max-width: 554px) 78vw, 432px";
-const DIALOG_SIZES = "70vw";
+const DIALOG_SIZES = "(max-width: 639px) 94vw, 72vw";
 
 /**
  * Renders the case-study image, or an empty slot when no image has been added
@@ -63,8 +63,8 @@ function Visual({
 function DetailRow({ term, children }: { term: string; children: string }) {
   return (
     <div>
-      <dt className="text-fg-primary">{term}</dt>
-      <dd className="text-fg-muted">{children}</dd>
+      <dt>{term}</dt>
+      <dd>{children}</dd>
     </div>
   );
 }
@@ -75,7 +75,6 @@ function DetailRow({ term, children }: { term: string; children: string }) {
  */
 function WorkCard({ item }: { item: SelectedWorkEntry }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const titleId = useId();
 
@@ -100,7 +99,6 @@ function WorkCard({ item }: { item: SelectedWorkEntry }) {
 
   const open = () => {
     setIsOpen(true);
-    if (scrollRef.current) scrollRef.current.scrollTop = 0;
     dialogRef.current?.showModal();
   };
 
@@ -130,50 +128,44 @@ function WorkCard({ item }: { item: SelectedWorkEntry }) {
           if (event.target === dialogRef.current) dialogRef.current?.close();
         }}
       >
-        <div ref={scrollRef} className="work-dialog-scroll">
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-hairline bg-background px-5 py-4">
-            <div className="min-w-0">
-              <h3 id={titleId} className="text-fg-primary">
-                {item.title}
-              </h3>
-              <p className="text-fg-tertiary">{item.company}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => dialogRef.current?.close()}
-              aria-label="Close case study"
-              className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fg-tertiary transition-colors hover:text-fg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        <div className="work-dialog-visual">
+          <div className="work-visual block">
+            <Visual item={item} sizes={DIALOG_SIZES} glyphSize={28} />
+          </div>
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close case study"
+            className="work-dialog-close focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6 6 18M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
 
-          <div className="px-5 pb-6 pt-5">
-            <div className="work-visual block">
-              <Visual item={item} sizes={DIALOG_SIZES} glyphSize={28} />
-            </div>
-
-            <p className="section-label mt-5">{item.heroArtifact}</p>
-
-            <dl className="mt-3 space-y-3">
-              <DetailRow term="Problem">{item.problem}</DetailRow>
-              <DetailRow term="Approach">{item.approach}</DetailRow>
-              <DetailRow term="Result">{item.result}</DetailRow>
-            </dl>
-          </div>
+        <div className="work-dialog-details">
+          <h3 id={titleId} className="text-fg-primary">
+            {item.title}
+          </h3>
+          <p className="text-fg-tertiary">{item.company}</p>
+          <p className="section-label mt-3">{item.heroArtifact}</p>
+          <dl>
+            <DetailRow term="Problem">{item.problem}</DetailRow>
+            <DetailRow term="Approach">{item.approach}</DetailRow>
+            <DetailRow term="Result">{item.result}</DetailRow>
+          </dl>
         </div>
       </dialog>
     </li>
@@ -181,8 +173,36 @@ function WorkCard({ item }: { item: SelectedWorkEntry }) {
 }
 
 export function WorkGallery({ items }: { items: SelectedWorkEntry[] }) {
+  const stripRef = useRef<HTMLUListElement>(null);
+
+  // Map vertical wheel/trackpad input to horizontal scroll with higher sensitivity.
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+
+    const onWheel = (event: WheelEvent) => {
+      const { deltaX, deltaY } = event;
+      const horizontalIntent = Math.abs(deltaX) > Math.abs(deltaY);
+      const delta = horizontalIntent ? deltaX : deltaY;
+
+      if (delta === 0) return;
+
+      const maxScroll = strip.scrollWidth - strip.clientWidth;
+      const canScrollLeft = strip.scrollLeft > 0;
+      const canScrollRight = strip.scrollLeft < maxScroll - 1;
+
+      if ((delta > 0 && !canScrollRight) || (delta < 0 && !canScrollLeft)) return;
+
+      event.preventDefault();
+      strip.scrollLeft += delta * (horizontalIntent ? 1.35 : 2);
+    };
+
+    strip.addEventListener("wheel", onWheel, { passive: false });
+    return () => strip.removeEventListener("wheel", onWheel);
+  }, []);
+
   return (
-    <ul className="work-strip">
+    <ul ref={stripRef} className="work-strip">
       {items.map((item) => (
         <WorkCard key={item.title} item={item} />
       ))}

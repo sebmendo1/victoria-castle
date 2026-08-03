@@ -13,10 +13,10 @@ Replaces separate Hero and About sections. One `<h1>` greeting sentence (body-si
 | Field | Value |
 |-------|-------|
 | Greeting (h1) | Hey, I'm Victoria Castle, a product marketer. |
-| Paragraph 1 | I run GTM strategy at Daltile, where my work has been around product launches, influencer campaigns, and 2,000+ in-store assets for national retail partners. |
-| Paragraph 2 | Open to Product Marketing roles in tech. |
+| Paragraph 1 | I run GTM strategy at Daltile, where my work has been around product launches, influencer campaigns, and managing 2,000+ in-store assets for national retail partners. |
+| Paragraph 2 | Daltile is North America's largest ceramic tile and stone manufacturer. I work on modernizing our GTM strategy using AI-native workflows for research, content production, and campaign iteration. |
 
-**Inline links:** Daltile as an underlined primary link.
+**Inline links:** Daltile as an underlined primary link (both paragraphs).
 
 **Portrait:** `public/victoria-castle.jpg` — small, above greeting.
 

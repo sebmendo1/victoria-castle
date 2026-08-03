@@ -110,7 +110,7 @@ One foreground color per theme, applied at three opacity levels. No accent hue a
 
 | Property | Spec |
 |----------|------|
-| Portrait | 50% of column width at its intrinsic 852×1024 ratio, subtle rounding (8px), sits above the greeting |
+| Portrait | 50% of column width at its intrinsic 975×1024 ratio, subtle rounding (8px), sits above the greeting |
 | Greeting | `<h1>` full sentence: "Hey, I'm Victoria Castle, a product marketer." — body-sized, name at primary opacity |
 | Paragraphs | 2–3 first-person paragraphs, muted, 20px spacing between |
 | Inline links | Underlined, primary opacity (see Links) |

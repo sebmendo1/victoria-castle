@@ -14,7 +14,6 @@ export interface IntroContent {
 export interface FooterContent {
   locationLine: string;
   timezone: string;
-  availability: string;
   version: string;
 }
 
@@ -74,15 +73,14 @@ export const siteContent: SiteContent = {
   intro: {
     greeting: "Hey, I'm Victoria Castle, a product marketer.",
     paragraphs: [
-      "I run GTM strategy at Daltile, where my work has been around product launches, influencer campaigns, and 2,000+ in-store assets for national retail partners.",
-      "Open to Product Marketing roles in tech.",
+      "I run GTM strategy at Daltile, where my work has been around product launches, influencer campaigns, and managing 2,000+ in-store assets for national retail partners.",
+      "Daltile is North America's largest ceramic tile and stone manufacturer. I work on modernizing our GTM strategy using AI-native workflows for research, content production, and campaign iteration.",
     ],
   },
 
   footer: {
     locationLine: "Currently in Dallas, TX",
     timezone: "America/Chicago",
-    availability: "Open to Product Marketing roles in tech",
     version: "1.0.0",
   },
 
@@ -91,6 +89,9 @@ export const siteContent: SiteContent = {
       title: "Influencer GTM",
       company: "Daltile",
       heroArtifact: "Launch plan",
+      image: "/work/daltile-influencer-gtm.jpg",
+      imageAlt:
+        "Modern kitchen with white square tile backsplash, black marble counters, arched window, and light wood cabinetry — Daltile product showcase",
       problem: "Retail partners needed creator-led reach on Instagram and TikTok.",
       approach: "I selected creators, managed contracts, and rolled out content by line.",
       result: "15% engagement lift and 25,000+ followers per campaign.",
@@ -99,6 +100,9 @@ export const siteContent: SiteContent = {
       title: "Product line launches",
       company: "Daltile",
       heroArtifact: "GTM orchestration",
+      image: "/work/daltile-product-launches.jpg",
+      imageAlt:
+        "Modern bathroom vanity with teal vertical tile backsplash, white vessel sink, and natural wood cabinet — Daltile product showcase",
       problem: "Multiple product lines needed coordinated retail programs each quarter.",
       approach: "I aligned 5+ teams on timing, assets, photography, and in-store execution.",
       result: "Quarterly launches shipped on schedule across national retail partners.",
@@ -107,6 +111,9 @@ export const siteContent: SiteContent = {
       title: "Social & PR program",
       company: "G6 Hospitality",
       heroArtifact: "Messaging & content",
+      image: "/work/g6-hospitality-social-pr.jpg",
+      imageAlt:
+        "Motel 6 and Studio 6 hotel exterior at dusk with illuminated windows and the red 6 logo on the facade",
       problem: "Brand and executive accounts needed consistent growth across channels.",
       approach: "I planned 30+ monthly posts and partnerships across digital and PR.",
       result: "25% YoY engagement growth and 500K+ potential customer reach.",

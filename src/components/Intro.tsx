@@ -107,7 +107,7 @@ export function Intro() {
           <Image
             src="/victoria-castle.jpg"
             alt={`Portrait of ${name}`}
-            width={852}
+            width={975}
             height={1024}
             priority
             sizes="(max-width: 480px) 50vw, 240px"

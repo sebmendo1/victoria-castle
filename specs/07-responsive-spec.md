@@ -39,7 +39,7 @@ Short viewports (landscape phones) are treated as their own axis, independent of
 
 | Condition | Behavior |
 |-----------|----------|
-| `max-height: 560px` | Column `padding-top` drops from 6rem to 4.5rem |
+| All heights | `.page-top` uses `--nav-clearance` = nav top + nav height + **32px** gap, so the portrait never sits under the pill |
 | `max-height: 560px` and landscape | Portrait width becomes `min(50%, 28vh)` so the greeting stays above the fold |
 
 Cap the portrait by **width**, not `max-height` — the image keeps its intrinsic ratio and would otherwise overflow its box and collide with the h1.
@@ -60,7 +60,7 @@ Cap the portrait by **width**, not `max-height` — the image keeps its intrinsi
 
 | Element | All viewports |
 |---------|---------------|
-| Portrait | 50% of column width, 852×1024 (~5:6), left-aligned above greeting |
+| Portrait | 50% of column width, 975×1024 (~19:20), left-aligned above greeting |
 | Greeting (h1) | Full column width, wraps naturally |
 | Paragraphs | Full column width, 20px vertical rhythm |
 | Image `sizes` | `(max-width: 480px) 50vw, 240px` — px only; `rem` in `sizes` picks oversized candidates |
@@ -75,9 +75,10 @@ Full-bleed horizontal snap strip at all breakpoints. This is the one section tha
 |----------|-------|
 | Card width | `min(27rem, 78vw)` — 432px from 554px up, 78vw below |
 | Gap | `1rem` |
-| Snap | `scroll-snap-type: x mandatory`, `scroll-snap-align: start` |
+| Snap | `scroll-snap-type: x proximity`, `scroll-snap-align: start` |
 | Leading inset | `calc((100% - min(30rem, 100%)) / 2 + gutter)` — aligns card 1 with the column text edge |
-| Trailing inset | Gutter only, so cards run toward the right viewport edge |
+| Trailing spacer | `::after` flex item `calc(100% - card width - leading inset + gutter)` so the last card scrolls fully into view |
+| Wheel scroll | Vertical wheel over the strip maps to horizontal scroll at 2× sensitivity; horizontal trackpad at 1.35× |
 | Scrollbar | Hidden (`scrollbar-width: none`) — the peeking next card signals scrollability |
 
 ### Why the strip sits outside `.column`
@@ -94,10 +95,11 @@ The strip owns its own `overflow-x`, so it never contributes to page-level horiz
 
 | Property | Value |
 |----------|-------|
-| Width | `70vw` |
-| Height | `70dvh`, inner region scrolls |
-| Header | Sticky, holds title/company and a 44×44px close button |
-| Close | Close button, ESC (native), backdrop click |
+| Width | `min(72vw, 52rem)`; mobile `100vw - 1.5rem` |
+| Height | Max `90dvh` — no inner scroll; content fits in one view |
+| Layout | Vertical stack: full-bleed image on top, title / company / details below |
+| Image | Edge-to-edge under the dialog radius; desktop height `min(58dvh, 32rem)` |
+| Close | Overlay on the image (top-right), plus ESC and backdrop click |
 
 `dvh` rather than `vh` so mobile browser chrome does not clip the modal.
 
