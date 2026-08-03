@@ -2,25 +2,412 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --fg-primary: rgba(0, 0, 0, 0.93);
+  --fg-muted: rgba(0, 0, 0, 0.6);
+  --fg-tertiary: rgba(0, 0, 0, 0.45);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --badge-bg: rgba(0, 0, 0, 0.05);
+  --focus-ring: rgba(0, 0, 0, 0.4);
+  --nav-pill-bg: rgba(0, 0, 0, 0.05);
+  --nav-active-bg: #ffffff;
+}
+
+.dark {
+  --background: #121212;
+  --fg-primary: rgba(255, 255, 255, 0.93);
+  --fg-muted: rgba(255, 255, 255, 0.6);
+  --fg-tertiary: rgba(255, 255, 255, 0.4);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --badge-bg: rgba(255, 255, 255, 0.05);
+  --focus-ring: rgba(255, 255, 255, 0.5);
+  --nav-pill-bg: rgba(255, 255, 255, 0.06);
+  --nav-active-bg: #121212;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-tertiary: var(--fg-tertiary);
+  --color-hairline: var(--hairline);
+  --color-badge-bg: var(--badge-bg);
+  --color-nav-pill-bg: var(--nav-pill-bg);
+  --color-nav-active-bg: var(--nav-active-bg);
+  --font-sans: var(--font-seb-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  font-family: var(--font-seb-sans), sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--fg-primary);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  font-variation-settings: "wght" 400;
+  letter-spacing: -0.01em;
+  overflow-x: clip;
+  min-width: 0;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+#top,
+#work,
+#experience,
+#contact {
+  scroll-margin-top: 6rem;
+}
+
+.nav-indicator {
+  transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-indicator {
+    transition: none;
+  }
+}
+
+.column {
+  margin-inline: auto;
+  max-width: 30rem;
+  width: 100%;
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+
+/* Page top padding lives on <main>, not .column, so full-bleed sections can sit
+   as siblings of the column without inheriting a second top gap. */
+.page-top {
+  padding-top: 6rem;
+}
+
+@media (max-width: 639px) {
+  .page-top {
+    padding-top: 4rem;
+  }
+}
+
+/* Short viewports (landscape phones) need the nav cleared without eating the fold */
+@media (max-height: 560px) {
+  .page-top {
+    padding-top: 4.5rem;
+  }
+}
+
+/* Tap targets: 24px meets WCAG 2.5.8; touch pointers get the full 44px */
+.tap-target {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 24px;
+}
+
+@media (pointer: coarse) {
+  .tap-target {
+    min-height: 44px;
+  }
+}
+
+.intro-portrait {
+  width: 50%;
+}
+
+/* Cap by width so the 3:4 portrait keeps its ratio instead of overflowing */
+@media (max-height: 560px) and (orientation: landscape) {
+  .intro-portrait {
+    width: min(50%, 28vh);
+  }
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  column-gap: 1rem;
+}
+
+@media (max-width: 400px) {
+  .experience-row {
+    grid-template-columns: 1fr;
+    row-gap: 0.25rem;
+  }
+}
+
+/* Selected work: full-bleed horizontal snap strip.
+   Lives as a sibling of .column (not inside it) so `100%` resolves to the real
+   usable viewport width — using 100vw here would overshoot by the scrollbar and
+   throw the card off the column's left edge. The inline padding re-aligns the
+   first card with the text column while cards scroll edge to edge. */
+.work-strip {
+  --strip-inset: calc(
+    (100% - min(30rem, 100%)) / 2 + max(1.25rem, env(safe-area-inset-left, 0px))
+  );
+
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  padding-left: var(--strip-inset);
+  scroll-padding-left: var(--strip-inset);
+  /* Trailing edge is only the gutter: symmetric padding would let wide screens
+     scroll into dead space once every card already fits. */
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+
+.work-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.work-card {
+  flex: 0 0 min(27rem, 78vw);
+  scroll-snap-align: start;
+}
+
+.work-card-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-radius: 0.625rem;
+}
+
+.work-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 0.5rem;
+  background: var(--badge-bg);
+  transition:
+    border-color 200ms ease,
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-card-button:hover .work-visual {
+  border-color: var(--fg-tertiary);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-visual,
+  .work-card-button:hover .work-visual {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Case study modal */
+.work-dialog {
+  margin: auto;
+  width: 70vw;
+  max-height: 70dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 0.875rem;
+  background: var(--background);
+  color: var(--fg-primary);
+}
+
+.work-dialog-scroll {
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.work-dialog::backdrop {
+  background: rgba(0, 0, 0, 0);
+}
+
+/* `allow-discrete` + `@starting-style` let the top-layer dialog animate both
+   directions; browsers without support just show/hide instantly. */
+@media (prefers-reduced-motion: no-preference) {
+  .work-dialog {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    transition:
+      opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      overlay 280ms allow-discrete,
+      display 280ms allow-discrete;
+  }
+
+  .work-dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .work-dialog[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+
+  .work-dialog::backdrop {
+    transition:
+      background-color 280ms ease,
+      overlay 280ms allow-discrete,
+      display 280ms allow-discrete;
+  }
+}
+
+.work-dialog[open]::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+@starting-style {
+  .work-dialog[open]::backdrop {
+    background: rgba(0, 0, 0, 0);
+  }
+}
+
+.section-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variation-settings: "wght" 500;
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+  color: var(--fg-muted);
+}
+
+.underlined-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--fg-tertiary);
+  text-underline-offset: 2px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.underlined-link:hover {
+  text-decoration-color: var(--fg-primary);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  background: var(--background);
+  color: var(--fg-primary);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+}
+
+/* Entrance system.
+   The hidden state is gated on `.js` (set by the inline head script before first
+   paint) so the page renders fully visible when JavaScript is unavailable. */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--word-delay, 0ms);
+}
+
+.js .reveal-word.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.js .nav-enter {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--nav-delay, 0ms);
+}
+
+.js .nav-enter.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal-word,
+  .js .nav-enter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
