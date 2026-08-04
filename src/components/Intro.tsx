@@ -111,7 +111,7 @@ export function Intro() {
             height={1024}
             priority
             sizes="(max-width: 480px) 75vw, 360px"
-            className="h-auto w-full rounded-lg object-cover"
+            className="h-auto w-full rounded-[32px] object-cover"
           />
         </div>
       </Reveal>
