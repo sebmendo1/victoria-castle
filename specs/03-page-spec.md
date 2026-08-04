@@ -76,7 +76,7 @@ Scroll-spy via `IntersectionObserver` tracks active section. Anchor targets use 
 
 | Element | Content field | Element type |
 |---------|---------------|--------------|
-| Portrait | `public/victoria-castle.jpg` | `next/image`, 50% of column width, intrinsic 975×1024, rounded 8px, descriptive alt |
+| Portrait | `public/victoria-castle.jpg` | `next/image`, 75% of column width, intrinsic 975×1024, rounded 8px, descriptive alt |
 | Greeting (h1) | `intro.greeting` | `<h1>`, body-sized sentence; name span at primary opacity |
 | Paragraphs | `intro.paragraphs[]` | `<p>`, muted, 20px gap between |
 | Inline links | within paragraph copy | underlined, primary opacity |

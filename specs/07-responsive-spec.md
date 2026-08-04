@@ -40,7 +40,7 @@ Short viewports (landscape phones) are treated as their own axis, independent of
 | Condition | Behavior |
 |-----------|----------|
 | All heights | `.page-top` uses `--nav-clearance` = nav top + nav height + **32px** gap, so the portrait never sits under the pill |
-| `max-height: 560px` and landscape | Portrait width becomes `min(50%, 28vh)` so the greeting stays above the fold |
+| `max-height: 560px` and landscape | Portrait width becomes `min(75%, 42vh)` so the greeting stays above the fold |
 
 Cap the portrait by **width**, not `max-height` — the image keeps its intrinsic ratio and would otherwise overflow its box and collide with the h1.
 
@@ -60,10 +60,10 @@ Cap the portrait by **width**, not `max-height` — the image keeps its intrinsi
 
 | Element | All viewports |
 |---------|---------------|
-| Portrait | 50% of column width, 975×1024 (~19:20), left-aligned above greeting |
+| Portrait | 75% of column width, 975×1024 (~19:20), left-aligned above greeting |
 | Greeting (h1) | Full column width, wraps naturally |
 | Paragraphs | Full column width, 20px vertical rhythm |
-| Image `sizes` | `(max-width: 480px) 50vw, 240px` — px only; `rem` in `sizes` picks oversized candidates |
+| Image `sizes` | `(max-width: 480px) 75vw, 360px` — px only; `rem` in `sizes` picks oversized candidates |
 
 ---
 

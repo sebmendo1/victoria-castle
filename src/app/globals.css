@@ -149,13 +149,13 @@ html.theme-transition *::after {
 }
 
 .intro-portrait {
-  width: 50%;
+  width: 75%;
 }
 
 /* Cap by width so the 3:4 portrait keeps its ratio instead of overflowing */
 @media (max-height: 560px) and (orientation: landscape) {
   .intro-portrait {
-    width: min(50%, 28vh);
+    width: min(75%, 42vh);
   }
 }
 

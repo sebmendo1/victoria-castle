@@ -110,7 +110,7 @@ export function Intro() {
             width={975}
             height={1024}
             priority
-            sizes="(max-width: 480px) 50vw, 240px"
+            sizes="(max-width: 480px) 75vw, 360px"
             className="h-auto w-full rounded-lg object-cover"
           />
         </div>
