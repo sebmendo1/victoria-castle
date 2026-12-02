@@ -72,7 +72,7 @@ All roles retain ISO `startDate` / `endDate` for `<time>` and JSON-LD.
 
 ### G6 Hospitality — Public Relations / Social Media Specialist (Aug 2022 – Jan 2024)
 - I grew engagement 25% YoY through 30+ monthly brand and executive posts.
-- I built campaigns reaching 500,000+ potential customers via digital and PR.
+- I supported campaigns reaching 500,000+ potential customers via digital and PR.
 - I managed crisis comms and revised agency press releases for high-visibility incidents.
 
 ### The Cliffs at Glassy — Member Services and Events Coordinator (May 2021 – Aug 2021)

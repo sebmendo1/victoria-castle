@@ -138,7 +138,7 @@ export const siteContent: SiteContent = {
       pmmTakeaway: "Brand storytelling & audience growth",
       bullets: [
         "I grew engagement 25% YoY through 30+ monthly brand and executive posts.",
-        "I built campaigns reaching 500,000+ potential customers via digital and PR.",
+        "I supported campaigns reaching 500,000+ potential customers via digital and PR.",
         "I managed crisis comms and revised agency press releases for high-visibility incidents.",
       ],
     },
