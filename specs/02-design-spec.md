@@ -80,8 +80,8 @@ One foreground color per theme, applied at three opacity levels. No accent hue a
 
 | Property | Value |
 |----------|-------|
-| Content column | ~400px ideal, `max-width: 30rem` (480px) ceiling |
-| Behavior | Centered at all viewports; fluid below 480px with gutters |
+| Content column | `max-width: var(--column-max)` = `36rem` (576px) ceiling |
+| Behavior | Centered at all viewports; fluid below 576px with gutters |
 | Gutters | 20px minimum, safe-area aware |
 | Page top padding | ~112px above header content block (per Figma) — compressed on small phones |
 
@@ -112,7 +112,7 @@ One foreground color per theme, applied at three opacity levels. No accent hue a
 |----------|------|
 | Portrait | 75% of column width at its intrinsic 975×1024 ratio, 32px rounding, sits above the greeting |
 | Greeting | `<h1>` full sentence: "Hey, I'm Victoria Castle, a product marketer." — body-sized, name at primary opacity |
-| Paragraphs | 2–3 first-person paragraphs, muted, 20px spacing between |
+| Paragraphs | One first-person paragraph, muted, below greeting |
 | Inline links | Underlined, primary opacity (see Links) |
 
 ### Links

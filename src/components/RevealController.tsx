@@ -6,10 +6,6 @@ import { useEffect } from "react";
 const BLOCK_STAGGER_MS = 90;
 /** Ceiling so a tall first screen never drags the cascade out. */
 const MAX_BLOCK_DELAY_MS = 640;
-/** Gap between words in the greeting. */
-const WORD_STAGGER_MS = 55;
-/** The greeting leads, so hold it back until the portrait is on its way in. */
-const WORD_LEAD_IN_MS = 180;
 /** Let the intro start first so the page frames itself around the content. */
 const NAV_DELAY_MS = 300;
 /** Give up waiting on the webfont rather than leaving the page blank. */
@@ -20,16 +16,16 @@ function isInViewport(el: Element): boolean {
   return rect.top < window.innerHeight && rect.bottom > 0;
 }
 
+/** Safety net: never leave entrance-wrapped content permanently hidden. */
+const REVEAL_FALLBACK_MS = 2500;
+
 export function RevealController() {
   useEffect(() => {
     const blocks = Array.from(
       document.querySelectorAll<HTMLElement>(".reveal"),
     );
-    const words = Array.from(
-      document.querySelectorAll<HTMLElement>(".reveal-word"),
-    );
     const nav = Array.from(document.querySelectorAll<HTMLElement>(".nav-enter"));
-    const everything = [...blocks, ...words, ...nav];
+    const everything = [...blocks, ...nav];
 
     const reveal = (el: HTMLElement) => el.classList.add("is-visible");
 
@@ -37,6 +33,10 @@ export function RevealController() {
       everything.forEach(reveal);
       return;
     }
+
+    const fallbackTimer = window.setTimeout(() => {
+      everything.forEach(reveal);
+    }, REVEAL_FALLBACK_MS);
 
     let cancelled = false;
     let observer: IntersectionObserver | undefined;
@@ -67,14 +67,6 @@ export function RevealController() {
         step += 1;
       });
 
-      words.forEach((el, index) => {
-        el.style.setProperty(
-          "--word-delay",
-          `${WORD_LEAD_IN_MS + index * WORD_STAGGER_MS}ms`,
-        );
-        reveal(el);
-      });
-
       observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -96,6 +88,7 @@ export function RevealController() {
 
     return () => {
       cancelled = true;
+      window.clearTimeout(fallbackTimer);
       observer?.disconnect();
     };
   }, []);

@@ -16,6 +16,9 @@
   --nav-height: calc(2.75rem + 0.5rem + 2px);
   --nav-content-gap: 2rem; /* 32px between nav bottom and main content */
   --nav-clearance: calc(var(--nav-top) + var(--nav-height) + var(--nav-content-gap));
+  /* Content column ceiling (576px). One value drives both .column and the work
+     strip's leading inset, so card 1 always lines up with the text edge. */
+  --column-max: 36rem;
 }
 
 .dark {
@@ -121,7 +124,7 @@ html.theme-transition *::after {
 
 .column {
   margin-inline: auto;
-  max-width: 30rem;
+  max-width: var(--column-max);
   width: 100%;
   padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
   padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
@@ -150,6 +153,11 @@ html.theme-transition *::after {
 
 .intro-portrait {
   width: 75%;
+}
+
+/* Per-word greeting animation: inline-block words can read a touch wide. */
+#intro-heading .reveal-word {
+  margin-right: -0.02em;
 }
 
 /* Cap by width so the 3:4 portrait keeps its ratio instead of overflowing */
@@ -181,7 +189,7 @@ html.theme-transition *::after {
   --work-card-width: min(27rem, 78vw);
   --strip-gutter: max(1.25rem, env(safe-area-inset-right, 0px));
   --strip-inset: calc(
-    (100% - min(30rem, 100%)) / 2 + max(1.25rem, env(safe-area-inset-left, 0px))
+    (100% - min(var(--column-max), 100%)) / 2 + max(1.25rem, env(safe-area-inset-left, 0px))
   );
 
   display: flex;
@@ -523,19 +531,24 @@ html.theme-transition *::after {
   transform: none;
 }
 
+/* Headline words use a CSS animation, not a class toggled by script. The
+   `both` fill mode hides each word only during its own delay and then leaves it
+   visible, so no script has to "turn it on". Words can't get stuck invisible. */
 .js .reveal-word {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(0.4em);
-  transition:
-    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--word-delay, 0ms);
+  animation: word-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--word-delay, 0ms);
 }
 
-.js .reveal-word.is-visible {
-  opacity: 1;
-  transform: none;
+@keyframes word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .js .nav-enter {
@@ -554,10 +567,13 @@ html.theme-transition *::after {
 
 @media (prefers-reduced-motion: reduce) {
   .js .reveal,
-  .js .reveal-word,
   .js .nav-enter {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .js .reveal-word {
+    animation: none;
   }
 }

@@ -100,7 +100,7 @@ Scroll-spy via `IntersectionObserver` tracks active section. Anchor targets use 
 | h2 label | Static: `selected work` (lowercase) |
 | Card strip (×3) | `selectedWork[]` |
 
-Cards sit in a full-bleed horizontal snap strip (`.work-strip`) that spans the viewport rather than the 30rem column. Card 1 aligns with the column's text edge and the rest run off toward the right, so the next card peeks and the row reads as scrollable. Each card is a `<button>` that opens that case study's modal.
+Cards sit in a full-bleed horizontal snap strip (`.work-strip`) that spans the viewport rather than the 36rem (`--column-max`) column. Card 1 aligns with the column's text edge and the rest run off toward the right, so the next card peeks and the row reads as scrollable. Each card is a `<button>` that opens that case study's modal.
 
 The heading stays inside `.column`; only the strip escapes it. `<main>` is therefore full width, with `.page-top` carrying the page's top padding and every other section wrapped in its own `.column`.
 

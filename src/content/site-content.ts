@@ -71,10 +71,9 @@ export const siteContent: SiteContent = {
   },
 
   intro: {
-    greeting: "Hey, I'm Victoria Castle, a product marketer.",
+    greeting: "Hey, I'm Victoria Castle, a product marketer based in Dallas, TX.",
     paragraphs: [
-      "I run GTM strategy at Daltile, where my work has been around product launches, influencer campaigns, and managing 2,000+ in-store assets for national retail partners.",
-      "Daltile is North America's largest ceramic tile and stone manufacturer. I work on modernizing our GTM strategy using AI-native workflows for research, content production, and campaign iteration.",
+      "I work as a marketing specialist at Daltile, where I support marketing for major home center retailers like Home Depot, Lowe's, and Menards across in-store and digital channels, run influencer campaigns, and use campaign results to guide what we do next.",
     ],
   },
 

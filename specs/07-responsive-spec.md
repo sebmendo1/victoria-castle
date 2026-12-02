@@ -10,7 +10,7 @@ The column layout is **the same at all breakpoints** — only gutters and top pa
 
 | Property | Value |
 |----------|-------|
-| Column max-width | `30rem` (480px) ideal measure; content reads best ~400px |
+| Column max-width | `36rem` (576px) via `--column-max`; widened 20% from the original `30rem` (480px) because it read tight |
 | Alignment | `margin-inline: auto`, centered |
 | Gutters | `max(1.25rem, safe-area-inset)` — 20px minimum |
 | Page top | ~112px above header block (Figma); reduce to ~80px on phones |
@@ -25,11 +25,11 @@ No multi-column grids. No hero split. No stats grid. No work card grid.
 
 | Viewport | Column | Gutters | Notes |
 |----------|--------|---------|-------|
-| 320–399 | Fluid, max 480px | 20px + safe-area | Experience date stacks above content |
-| 400–430 | Fluid, max 480px | 20px + safe-area | Two-column Experience returns |
-| 768 | Centered 480px max | 20–32px | Same single column |
-| 1024+ | Centered 480px max | 32px | Whitespace grows on sides |
-| 1440–2560 | Centered 480px max | 32px | No widening of content |
+| 320–399 | Fluid, max 576px | 20px + safe-area | Experience date stacks above content |
+| 400–576 | Fluid, max 576px | 20px + safe-area | Two-column Experience returns; column fills the viewport |
+| 768 | Centered 576px max | 20–32px | Same single column |
+| 1024+ | Centered 576px max | 32px | Whitespace grows on sides |
+| 1440–2560 | Centered 576px max | 32px | No widening of content |
 
 **Rule:** Content width does not increase past the column token. Extra viewport space is margin.
 
@@ -63,20 +63,20 @@ Cap the portrait by **width**, not `max-height` — the image keeps its intrinsi
 | Portrait | 75% of column width, 975×1024 (~19:20), left-aligned above greeting |
 | Greeting (h1) | Full column width, wraps naturally |
 | Paragraphs | Full column width, 20px vertical rhythm |
-| Image `sizes` | `(max-width: 480px) 75vw, 360px` — px only; `rem` in `sizes` picks oversized candidates |
+| Image `sizes` | `(max-width: 576px) 75vw, 402px` — px only; `rem` in `sizes` picks oversized candidates |
 
 ---
 
 ## Section: Selected Work
 
-Full-bleed horizontal snap strip at all breakpoints. This is the one section that escapes the 30rem column: the heading stays in the column, the strip spans the viewport.
+Full-bleed horizontal snap strip at all breakpoints. This is the one section that escapes the `--column-max` (36rem) column: the heading stays in the column, the strip spans the viewport.
 
 | Property | Value |
 |----------|-------|
 | Card width | `min(27rem, 78vw)` — 432px from 554px up, 78vw below |
 | Gap | `1rem` |
 | Scroll | Continuous horizontal — no scroll-snap |
-| Leading inset | `calc((100% - min(30rem, 100%)) / 2 + gutter)` — aligns card 1 with the column text edge |
+| Leading inset | `calc((100% - min(var(--column-max), 100%)) / 2 + gutter)` — aligns card 1 with the column text edge |
 | Trailing spacer | `::after` flex item `calc(100% - card width - leading inset + gutter)` so the last card scrolls fully into view |
 | Wheel scroll | Trackpad horizontal swipe scrolls the strip; vertical wheel scrolls the strip when it can absorb the gesture and chains to the page at horizontal edges; shift + wheel for mouse fallback |
 | Drag scroll | Click-drag on the strip (6px threshold, pointer capture) so card clicks still register |
@@ -163,7 +163,7 @@ When `prefers-reduced-motion: reduce`:
 
 - [x] No horizontal overflow at 320, 390, 401, 768, 1440, 2560
 - [x] No horizontal overflow in landscape (844×390)
-- [x] Column stays ≤480px content width and stays centered at all sizes
+- [x] Column stays ≤576px wide and stays centered at all sizes
 - [x] Nav pill (239px) fits and stays centered down to 320px
 - [x] Portrait loads an appropriately sized candidate (`w=384` at 320px/DPR2)
 - [x] Portrait does not overlap the h1 on short landscape viewports

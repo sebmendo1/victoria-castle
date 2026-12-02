@@ -8,15 +8,16 @@ Visual presentation follows [02-design-spec.md](./02-design-spec.md). Structure 
 
 ## Intro
 
-Replaces separate Hero and About sections. One `<h1>` greeting sentence (body-sized) plus 2–3 paragraphs.
+Replaces separate Hero and About sections. One `<h1>` greeting sentence (body-sized) plus one supporting paragraph.
 
 | Field | Value |
 |-------|-------|
-| Greeting (h1) | Hey, I'm Victoria Castle, a product marketer. |
-| Paragraph 1 | I run GTM strategy at Daltile, where my work has been around product launches, influencer campaigns, and managing 2,000+ in-store assets for national retail partners. |
-| Paragraph 2 | Daltile is North America's largest ceramic tile and stone manufacturer. I work on modernizing our GTM strategy using AI-native workflows for research, content production, and campaign iteration. |
+| Greeting (h1) | Hey, I'm Victoria Castle, a product marketer based in Dallas, TX. |
+| Paragraph 1 | I work as a marketing specialist at Daltile, where I support marketing for major home center retailers like Home Depot, Lowe's, and Menards across in-store and digital channels, run influencer campaigns, and use campaign results to guide what we do next. |
 
-**Inline links:** Daltile as an underlined primary link (both paragraphs).
+**Inline links:** Daltile as an underlined primary link in paragraph copy.
+
+**Inline links:** Daltile as an underlined primary link when it appears in paragraph copy.
 
 **Portrait:** `public/victoria-castle.jpg` — small, above greeting.
 
@@ -32,7 +33,7 @@ The stats strip is removed. Each metric must still appear elsewhere in the DOM:
 |-------------|----------|
 | 25% YoY engagement lift | Selected Work (G6 result) + Experience (G6 bullet) + Skills evidence |
 | 500K+ Campaign reach | Selected Work (G6 result) + Experience (G6 bullet) |
-| 2,000+ Retail assets | Intro paragraph 1 + Skills evidence |
+| 2,000+ Retail assets | Skills evidence + experience copy (not intro) |
 
 ---
 

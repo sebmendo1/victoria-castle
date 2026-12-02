@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { siteContent } from "@/content/site-content";
 import { buildPersonSchema } from "@/lib/person-schema";
+
+const introDescription = [
+  siteContent.intro.greeting,
+  ...siteContent.intro.paragraphs,
+].join(" ");
 import { RevealController } from "@/components/RevealController";
 import "./globals.css";
 
@@ -24,8 +30,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://victoriacastle.com"),
   title: "Victoria Castle — Product Marketing",
-  description:
-    "Hey, I'm Victoria Castle, a product marketer. I run GTM strategy at Daltile—product launches, influencer campaigns, and 2,000+ in-store assets for national retail partners. Open to Product Marketing roles in tech.",
+  description: introDescription,
   keywords: [
     "product marketing",
     "PMM",
@@ -39,8 +44,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Victoria Castle — Product Marketing",
-    description:
-      "Hey, I'm Victoria Castle, a product marketer. I run GTM strategy at Daltile—product launches, influencer campaigns, and 2,000+ in-store assets for national retail partners.",
+    description: introDescription,
     type: "website",
     images: ["/opengraph-image"],
   },

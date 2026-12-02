@@ -1,7 +1,12 @@
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import { siteContent } from "@/content/site-content";
 import { Reveal } from "@/components/Reveal";
+
+/** Hold the headline back slightly so the portrait leads. */
+const WORD_LEAD_IN_MS = 180;
+/** Gap between consecutive words. */
+const WORD_STAGGER_MS = 55;
 
 function IntroParagraph({ text }: { text: string }) {
   const parts = text.split(/(Daltile)/g);
@@ -77,7 +82,14 @@ function GreetingWords({ text, emphasis }: { text: string; emphasis: string }) {
       {tokenizeGreeting(text, emphasis).map(({ word, emphasisRange }, index) => (
         <Fragment key={`${word}-${index}`}>
           {index > 0 ? " " : null}
-          <span className="reveal-word">
+          <span
+            className="reveal-word"
+            style={
+              {
+                "--word-delay": `${WORD_LEAD_IN_MS + index * WORD_STAGGER_MS}ms`,
+              } as CSSProperties
+            }
+          >
             {emphasisRange ? (
               <>
                 {word.slice(0, emphasisRange[0])}
@@ -110,12 +122,15 @@ export function Intro() {
             width={975}
             height={1024}
             priority
-            sizes="(max-width: 480px) 75vw, 360px"
+            sizes="(max-width: 576px) 75vw, 402px"
             className="h-auto w-full rounded-[32px] object-cover"
           />
         </div>
       </Reveal>
 
+      {/* Text sits directly under the portrait. Deliberately outside <Reveal>
+          so the greeting and paragraph can never stay at opacity 0 if the
+          entrance observer misfires — they are always visible. */}
       <h1
         id="intro-heading"
         className="text-[15px] font-medium leading-[22px] text-fg-muted"
@@ -123,13 +138,11 @@ export function Intro() {
         <GreetingWords text={intro.greeting} emphasis={name} />
       </h1>
 
-      <Reveal>
-        <div className="mt-4 space-y-3">
-          {intro.paragraphs.map((paragraph) => (
-            <IntroParagraph key={paragraph.slice(0, 40)} text={paragraph} />
-          ))}
-        </div>
-      </Reveal>
+      <div className="mt-4 space-y-3">
+        {intro.paragraphs.map((paragraph) => (
+          <IntroParagraph key={paragraph.slice(0, 40)} text={paragraph} />
+        ))}
+      </div>
     </section>
   );
 }
