@@ -156,7 +156,7 @@ Card strip with a visual slot; full detail lives in a modal.
 
 | Element | Style |
 |---------|-------|
-| Competency item | Name (muted) + evidence (tertiary) on the same line or stacked, 6px row spacing |
+| Skill item | Single muted line per skill, 6px row spacing; grouped under lowercase sub-labels |
 | Toolkit item | One per line, muted, 6px spacing |
 
 ### Contact list

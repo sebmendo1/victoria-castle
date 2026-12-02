@@ -21,11 +21,10 @@ export function Skills() {
           <Reveal key={group.label}>
             <div>
               <p className="section-label">{group.label.toLowerCase()}</p>
-              <ul className="mt-3 space-y-3">
-                {group.items.map((item) => (
-                  <li key={item.name}>
-                    <p className="text-fg-muted">{item.name}</p>
-                    <p className="text-fg-tertiary">{item.evidence}</p>
+              <ul className="mt-3 space-y-1.5">
+                {group.skills.map((skill) => (
+                  <li key={skill} className="text-fg-muted">
+                    {skill}
                   </li>
                 ))}
               </ul>

@@ -41,14 +41,9 @@ export interface ExperienceEntry {
   bullets: string[];
 }
 
-export interface CompetencyItem {
-  name: string;
-  evidence: string;
-}
-
 export interface CompetencyGroup {
   label: string;
-  items: CompetencyItem[];
+  skills: string[];
 }
 
 export interface SiteContent {
@@ -73,7 +68,7 @@ export const siteContent: SiteContent = {
   intro: {
     greeting: "Hey, I'm Victoria Castle, a product marketer based in Dallas, TX.",
     paragraphs: [
-      "I work as a marketing specialist at Daltile, where I support marketing for major home center retailers like Home Depot, Lowe's, and Menards across in-store and digital channels, run influencer campaigns, and use campaign results to guide what we do next.",
+      "I work as a marketing specialist at Daltile, where I support marketing for major home center retailers across in-store and digital channels, run influencer campaigns, and use campaign results to guide what we do next.",
     ],
   },
 
@@ -131,7 +126,6 @@ export const siteContent: SiteContent = {
       bullets: [
         "I launch product lines quarterly with 5+ cross-functional teams.",
         "I drive influencer campaigns that lift engagement 15% and reach 25K+ per run.",
-        "I improve program effectiveness 20% across 10+ annual campaigns with data.",
       ],
     },
     {
@@ -179,42 +173,30 @@ export const siteContent: SiteContent = {
 
   competencies: [
     {
-      label: "GTM & Launch",
-      items: [
-        {
-          name: "Cross-functional launch execution",
-          evidence: "5+ teams, quarterly product lines at Daltile",
-        },
-        {
-          name: "Influencer & channel GTM",
-          evidence: "Instagram/TikTok campaigns, 15% engagement lift",
-        },
+      label: "Go-to-market & launches",
+      skills: [
+        "Product launch planning",
+        "Cross-functional GTM coordination",
+        "Influencer campaign management",
+        "Retail channel marketing",
       ],
     },
     {
-      label: "Messaging & Content",
-      items: [
-        {
-          name: "Brand & executive storytelling",
-          evidence: "30+ monthly posts, 25% YoY engagement at G6",
-        },
-        {
-          name: "Corporate & agency comms",
-          evidence: "2022 ESG report, Zeno press revisions, nonprofit partnerships at G6",
-        },
+      label: "Messaging, content & communications",
+      skills: [
+        "Brand messaging and positioning",
+        "Social media strategy and content",
+        "Public relations and media relations",
+        "Crisis communications",
+        "Copywriting and newsletters",
       ],
     },
     {
-      label: "Analytics & Operations",
-      items: [
-        {
-          name: "Campaign performance tracking",
-          evidence: "20% effectiveness improvement across 10+ programs",
-        },
-        {
-          name: "Retail enablement at scale",
-          evidence: "2,000+ in-store assets managed at Daltile",
-        },
+      label: "Analytics & operations",
+      skills: [
+        "Campaign performance tracking",
+        "Marketing data analysis",
+        "Project and asset coordination",
       ],
     },
   ],

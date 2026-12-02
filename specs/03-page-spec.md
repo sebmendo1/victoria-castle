@@ -163,7 +163,7 @@ Hairline divider between roles. No bordered cards.
 |---------|--------|
 | h2 label | Static: `skills` (lowercase) |
 | Competencies | `competencies[]` flattened or grouped with lowercase sub-labels |
-| Per item | `{ name }` muted + `{ evidence }` tertiary |
+| Per item | One skill per line, muted — no results or metrics |
 | Toolkit h2/h3 | Static: `toolkit` (lowercase) |
 | Tools | `toolkit[]` — one per line, muted |
 

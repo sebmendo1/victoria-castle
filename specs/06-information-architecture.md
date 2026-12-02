@@ -34,7 +34,7 @@ Identity → Proof → Credentials → Contact
 | 2 | **Intro** | Greeting, portrait, positioning prose | Bio paragraphs |
 | 3 | **Selected Work** | Case-study proof (Problem/Approach/Result) | `selected work` |
 | 4 | **Experience** | Full timeline + achievement bullets | `experiences` |
-| 5 | **Skills** | Competencies + evidence, then toolkit | `services` + `stack` |
+| 5 | **Skills** | Skill groups, then toolkit | `services` + `stack` |
 | 6 | **Contact + footer** | Links + location/version | `contact` + footer meta |
 
 ### Retired layers

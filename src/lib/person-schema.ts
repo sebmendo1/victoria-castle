@@ -20,9 +20,7 @@ export function buildPersonSchema() {
       "@type": "Organization",
       name: currentRole.company,
     },
-    knowsAbout: competencies.flatMap((group) =>
-      group.items.map((item) => item.name),
-    ),
+    knowsAbout: competencies.flatMap((group) => group.skills),
     description: intro.paragraphs.join(" "),
   };
 }
@@ -56,7 +54,7 @@ export function buildPlainTextResume(): string {
     "COMPETENCIES",
     ...c.competencies.flatMap((group) => [
       group.label,
-      ...group.items.map((item) => `- ${item.name}: ${item.evidence}`),
+      ...group.skills.map((skill) => `- ${skill}`),
       "",
     ]),
     "TOOLKIT",

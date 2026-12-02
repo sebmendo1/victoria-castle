@@ -13,7 +13,7 @@ Replaces separate Hero and About sections. One `<h1>` greeting sentence (body-si
 | Field | Value |
 |-------|-------|
 | Greeting (h1) | Hey, I'm Victoria Castle, a product marketer based in Dallas, TX. |
-| Paragraph 1 | I work as a marketing specialist at Daltile, where I support marketing for major home center retailers like Home Depot, Lowe's, and Menards across in-store and digital channels, run influencer campaigns, and use campaign results to guide what we do next. |
+| Paragraph 1 | I work as a marketing specialist at Daltile, where I support marketing for major home center retailers across in-store and digital channels, run influencer campaigns, and use campaign results to guide what we do next. |
 
 **Inline links:** Daltile as an underlined primary link in paragraph copy.
 
@@ -31,9 +31,9 @@ The stats strip is removed. Each metric must still appear elsewhere in the DOM:
 
 | Former stat | New home |
 |-------------|----------|
-| 25% YoY engagement lift | Selected Work (G6 result) + Experience (G6 bullet) + Skills evidence |
+| 25% YoY engagement lift | Selected Work (G6 result) + Experience (G6 bullet) |
 | 500K+ Campaign reach | Selected Work (G6 result) + Experience (G6 bullet) |
-| 2,000+ Retail assets | Skills evidence + experience copy (not intro) |
+| 2,000+ Retail assets | Experience copy (not intro); Skills lists the capability only |
 
 ---
 
@@ -69,7 +69,6 @@ All roles retain ISO `startDate` / `endDate` for `<time>` and JSON-LD.
 ### Daltile — Marketing Specialist (March 2024 – Present, featured)
 - I launch product lines quarterly with 5+ cross-functional teams.
 - I drive influencer campaigns that lift engagement 15% and reach 25K+ per run.
-- I improve program effectiveness 20% across 10+ annual campaigns with data.
 
 ### G6 Hospitality — Public Relations / Social Media Specialist (Aug 2022 – Jan 2024)
 - I grew engagement 25% YoY through 30+ monthly brand and executive posts.
@@ -89,19 +88,25 @@ All roles retain ISO `startDate` / `endDate` for `<time>` and JSON-LD.
 
 ## Skills
 
-### Competencies (name + evidence — both render in UI)
+A plain inventory of what she can do, grouped by practice area. No metrics or results here — proof already lives in Selected Work and Experience.
 
-**GTM & Launch**
-- Cross-functional launch execution — 5+ teams, quarterly product lines at Daltile
-- Influencer & channel GTM — Instagram/TikTok campaigns, 15% engagement lift
+**Go-to-market & launches**
+- Product launch planning
+- Cross-functional GTM coordination
+- Influencer campaign management
+- Retail channel marketing
 
-**Messaging & Content**
-- Brand & executive storytelling — 30+ monthly posts, 25% YoY engagement at G6
-- Corporate & agency comms — 2022 ESG report, Zeno press revisions, nonprofit partnerships at G6
+**Messaging, content & communications**
+- Brand messaging and positioning
+- Social media strategy and content
+- Public relations and media relations
+- Crisis communications
+- Copywriting and newsletters
 
-**Analytics & Operations**
-- Campaign performance tracking — 20% effectiveness improvement across 10+ programs
-- Retail enablement at scale — 2,000+ in-store assets managed at Daltile
+**Analytics & operations**
+- Campaign performance tracking
+- Marketing data analysis
+- Project and asset coordination
 
 ### Toolkit (plain list)
 
